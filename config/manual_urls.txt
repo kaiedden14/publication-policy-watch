@@ -1,0 +1,4 @@
+# Manual publication URLs - one per line. Lines starting with '#' are ignored.
+# Use this for publications the automated feeds miss (e.g. specific FCA PDFs).
+# Example:
+# https://www.fca.org.uk/publication/consultation/cp26-13.pdf
