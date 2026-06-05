@@ -25,6 +25,7 @@ OUTPUT (JSON)
     "Intended to support business investment and growth",
     "Economy-wide measure, not targeted at financial services"
   ],
+  "affected_segments": ["Cross-sector"],
   "relevance_to_ftw": "Marginal. A general investment incentive, not FinTech-specific.",
   "relevance_rating": "Low",
   "trend_signal_flag": "Pro-growth fiscal signalling; watch for FinTech-specific incentives in later fiscal events.",
@@ -52,6 +53,7 @@ OUTPUT (JSON)
     "Consumer protection remains a stated objective",
     "Could ease or reshape M&A conditions for scaling firms"
   ],
+  "affected_segments": ["Cross-sector"],
   "relevance_to_ftw": "Indirect relevance - could affect M&A conditions for scaling FinTechs or Big Tech entry into financial services.",
   "relevance_rating": "Medium",
   "trend_signal_flag": "Signals a more growth-oriented competition stance; relevant to exit and consolidation conditions for scaling FinTechs.",
@@ -80,6 +82,7 @@ OUTPUT (JSON)
     "Act as a bridge between industry and regulators",
     "Signals AI adoption in finance is a government policy priority"
   ],
+  "affected_segments": ["Cross-sector", "RegTech & Compliance"],
   "relevance_to_ftw": "Government signalling that AI adoption in financial services is a policy priority. The champions act as a bridge between industry and regulators - FinTech West members building AI products should monitor their output for signals on where government expects AI to be deployed first.",
   "relevance_rating": "High",
   "trend_signal_flag": "Early signal of a coordinated UK AI-in-finance agenda; precursor to more concrete AI policy in the regulatory cycle.",

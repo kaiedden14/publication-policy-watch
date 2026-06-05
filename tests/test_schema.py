@@ -52,3 +52,19 @@ def test_key_points_missing_derives_from_summary():
     enr, warnings = validate(raw, cfg)
     assert enr.key_points == [raw["key_summary"]]
     assert any("key_points" in w for w in warnings)
+
+
+def test_affected_segments_coerced_and_deduped():
+    raw = _base()
+    raw["affected_segments"] = ["payments & open banking", "not a real segment", "Payments & Open Banking"]
+    enr, _ = validate(raw, cfg)
+    assert "Payments & Open Banking" in enr.affected_segments
+    assert "Cross-sector" in enr.affected_segments  # invalid coerced to default
+    assert len(enr.affected_segments) == len(set(enr.affected_segments))  # deduped
+
+
+def test_affected_segments_default_cross_sector():
+    raw = _base()
+    raw.pop("affected_segments", None)
+    enr, _ = validate(raw, cfg)
+    assert enr.affected_segments == ["Cross-sector"]

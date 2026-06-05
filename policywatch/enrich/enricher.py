@@ -49,8 +49,13 @@ For the given publication, return a JSON object with exactly these keys:
 - "key_points": an array of 3 to 5 short strings - the key points a reader needs, each a
   concrete, source-grounded takeaway (what changed, who it affects, dates, thresholds). Do not
   invent figures, dates, or commitments not in the source.
+- "affected_segments": an array naming which firm-type segments this publication actually
+  affects, chosen ONLY from:
+{opts('segments')}
+  Use "Cross-sector" when it affects most/all fintech firms. Be selective - do not list a
+  segment unless the publication genuinely bears on it.
 - "relevance_to_ftw": why it matters specifically to FinTech firms / the South West ecosystem -
-  who is affected and how. Be specific, not generic.
+  who is affected and how. Be specific, not generic. Speak to the affected segments.
 - "relevance_rating": one of: High, Medium, Low.
 - "trend_signal_flag": a short note on what this signals about the direction of policy, or how
   it connects to a wider trend. One or two sentences.

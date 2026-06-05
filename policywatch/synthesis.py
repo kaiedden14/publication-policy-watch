@@ -1,9 +1,12 @@
 """Quarterly synthesis.
 
-Produces a thematic markdown draft of a quarter from the PUBLISHED entries in the store,
-grouped by sub-theme. In dry-run mode it returns the deterministic structured draft (clearly
-labelled). With an API key it asks Claude to weave that material into a claim-led narrative in
-the style of the Q1 2026 benchmark report. The full benchmarked synthesiser is Phase 2.
+Produces a claim-led quarterly report from the PUBLISHED entries in the store, benchmarked to
+the structure of the Q1 2026 FinTech West report: an executive summary anchored on the quarter's
+defining developments, thematic sections that build a narrative argument, a forward-signals
+section, and references grouped by issuing body.
+
+Dry-run returns the deterministic skeleton (so the report structure is visible without a key);
+with an API key, Claude writes the narrative. References are always assembled from the entries.
 """
 
 from __future__ import annotations
@@ -23,32 +26,60 @@ def _quarter_entries(store: Store, year: int, quarter: int) -> List[Entry]:
     return [e for e in store.list(status=PUBLISHED) if e.month in months]
 
 
-def _structured_draft(entries: List[Entry], year: int, quarter: int) -> str:
+def _references(entries: List[Entry]) -> str:
+    by_source: dict[str, List[Entry]] = defaultdict(list)
+    for e in entries:
+        by_source[e.source_org or "Other"].append(e)
+    lines = ["## References", ""]
+    for source in sorted(by_source):
+        lines.append(f"**{source}**")
+        for e in by_source[source]:
+            when = f" ({e.date_published})" if e.date_published else ""
+            link = f" - {e.url}" if e.url else ""
+            lines.append(f"- {e.title}{when}{link}")
+        lines.append("")
+    return "\n".join(lines).strip()
+
+
+def _skeleton(entries: List[Entry], year: int, quarter: int) -> str:
     by_theme: dict[str, List[Entry]] = defaultdict(list)
     for e in entries:
         by_theme[e.sub_theme or "Other"].append(e)
+    high = [e for e in entries if e.relevance_rating == "High"]
 
-    lines = [f"# Q{quarter} {year} - FinTech West Policy & Regulation Watch", ""]
-    lines.append(
-        f"This quarter covers {len(entries)} published item(s) across "
-        f"{len(by_theme)} theme(s). The material is organised thematically below."
-    )
-    lines.append("")
-    for theme in sorted(by_theme):
-        items = by_theme[theme]
-        lines.append(f"## {theme}")
+    lines = [f"# Q{quarter} {year} - UK FinTech Policy and Regulation Watch", ""]
+    lines += ["## Executive summary", ""]
+    lines += [
+        f"This quarter covers {len(entries)} published item(s) across {len(by_theme)} theme(s), "
+        f"of which {len(high)} are rated high relevance. The thematic threads below build toward "
+        "the quarter's key takeaways.",
+        "",
+    ]
+    if high:
+        lines.append("Defining developments:")
+        for e in high:
+            lines.append(f"- {e.title} ({e.source_org}) - {e.key_summary}")
         lines.append("")
-        for e in items:
-            date = e.date_published or "date unknown"
-            lines.append(f"### {e.title}")
-            lines.append(f"*{e.source_org} - {date}*")
-            lines.append("")
-            for p in (e.key_points or [e.key_summary]):
+
+    for theme in sorted(by_theme):
+        lines += [f"## {theme}", ""]
+        for e in by_theme[theme]:
+            when = e.date_published or "date unknown"
+            lines.append(f"**{e.title}** ({e.source_org}, {when}). {e.key_summary}")
+            for p in (e.key_points or []):
                 lines.append(f"- {p}")
             if e.relevance_to_ftw:
-                lines.append("")
-                lines.append(f"**Relevance to FinTech West:** {e.relevance_to_ftw}")
+                lines.append(f"*Relevance to FinTech West:* {e.relevance_to_ftw}")
             lines.append("")
+
+    signals = [e for e in entries if e.trend_signal_flag]
+    if signals:
+        lines += ["## Forward signals and what to watch", ""]
+        for e in signals:
+            lines.append(f"- **{e.title}**: {e.trend_signal_flag}")
+        lines.append("")
+
+    lines.append(_references(entries))
     return "\n".join(lines).strip()
 
 
@@ -63,19 +94,25 @@ def synthesise_quarter(cfg: Config, year: int, quarter: int) -> str:
             "Approve entries in the admin page to build the quarterly report."
         )
 
-    structured = _structured_draft(entries, year, quarter)
+    skeleton = _skeleton(entries, year, quarter)
     client = build_client(cfg)
     if client.is_dry_run:
-        return "> Draft generated in dry-run mode (no API key).\n\n" + structured
+        return "> Draft generated in dry-run mode (no API key).\n\n" + skeleton
 
     system = (
-        "You are a regulatory-intelligence analyst for FinTech West. Write a claim-led, "
-        "thematic quarterly report that weaves the supplied published items into a single "
-        "narrative argument, neutral toward regulators. Use hyphens not em dashes; give each "
-        "body's full name with its abbreviation on first mention, then the abbreviation only. "
-        "Build toward clear takeaways. Output markdown."
+        "You are a regulatory-intelligence analyst writing FinTech West's quarterly report - the "
+        "distributed analytical product. Follow this structure, benchmarked to the Q1 2026 "
+        "report:\n"
+        "1. Executive summary - anchor on the 2-3 developments that define the quarter and the "
+        "practical implications for the FinTech West community.\n"
+        "2. Thematic sections with claim-led headings (an argument, not a label) that weave the "
+        "items into a single narrative; distinguish explicit links (documents naming the same "
+        "thing) from synthesised links (visible only across documents).\n"
+        "3. A 'Forward signals and what to watch' section.\n"
+        "4. A references section grouped by issuing body (keep the one provided).\n\n"
+        "Be claim-led and neutral toward regulators. Use hyphens not em dashes; give each body's "
+        "full name with its abbreviation on first mention, then the abbreviation only. Ground "
+        "every claim in the supplied material. Output markdown."
     )
-    user = (
-        f"Draft the Q{quarter} {year} report from the following published items.\n\n{structured}"
-    )
+    user = f"Draft the Q{quarter} {year} report from the following published items.\n\n{skeleton}"
     return client.complete(system, user, max_tokens=4000)

@@ -23,11 +23,12 @@ def test_approve_and_reject_transitions(tmp_path):
     store = Store(path)
     e = _entry()
     store.add_pending([e])
-    store.approve(e.id)
+    store.approve(e.id, approver="kai")
     # Reload from disk to confirm persistence.
     reloaded = Store(path)
     got = reloaded.get(e.id)
     assert got.status == PUBLISHED and got.published_at
+    assert got.approved_by == "kai"  # audit trail recorded
     reloaded.reject(e.id)
     assert Store(path).get(e.id).status == REJECTED
 

@@ -99,6 +99,45 @@ class Tracker:
             next_row += 1
         return len(rows)
 
+    def update_trend_tracker(self, entries) -> int:
+        """Recompute the Trend Tracker tab from published entries: one row per sub-theme with
+        2+ items. The Dashboard tab updates itself via its COUNTA/COUNTIF formulas, which are
+        preserved on save. `entries` are duck-typed (need sub_theme, primary_theme, month,
+        title). Returns the number of trend rows written."""
+        if "Trend Tracker" not in self.wb.sheetnames:
+            return 0
+        from collections import Counter, defaultdict
+
+        groups: dict[str, list] = defaultdict(list)
+        for e in entries:
+            if getattr(e, "sub_theme", None):
+                groups[e.sub_theme].append(e)
+        trends = {k: v for k, v in groups.items() if len(v) >= 2}
+
+        ws = self.wb["Trend Tracker"]
+        # Clear existing data rows (keep the header row).
+        for r in range(2, ws.max_row + 1):
+            for c in range(1, 10):
+                ws.cell(r, c).value = None
+
+        today = humanize_date(date.today())
+        row = 2
+        for i, (sub_theme, items) in enumerate(sorted(trends.items()), start=1):
+            primary = Counter(getattr(e, "primary_theme", "") for e in items).most_common(1)[0][0]
+            months = sorted(getattr(e, "month", "") for e in items if getattr(e, "month", ""))
+            first = months[0] if months else ""
+            first_name = MONTH_TABS.get(int(first.split("-")[1]), first) if first else ""
+            titles = "; ".join(getattr(e, "title", "")[:50] for e in items[:3])
+            status = "Active" if len(items) >= 3 else "Emerging"
+            values = [
+                i, sub_theme, primary, sub_theme, first_name, titles, status,
+                f"{len(items)} published items tagged '{sub_theme}'.", today,
+            ]
+            for c, v in enumerate(values, start=1):
+                ws.cell(row, c).value = v
+            row += 1
+        return len(trends)
+
     def save(self) -> Path:
         self.wb.save(self.path)
         return self.path

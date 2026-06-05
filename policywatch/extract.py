@@ -39,13 +39,17 @@ class Extractor:
             pub.raw_text = ""
             return pub
 
+        needs_title = (not pub.title) or (pub.title == pub.url)
         if self._is_pdf(pub.url, content_type):
-            pub.raw_text = self._pdf_text(content)
+            text, title = self._pdf_text(content)
+            pub.raw_text = text
+            if title and needs_title:
+                pub.title = title
         else:
             text, title = self._html_text(content)
             pub.raw_text = text
             # If the title is just the URL (manual entry), use the page title.
-            if title and (not pub.title or pub.title == pub.url):
+            if title and needs_title:
                 pub.title = title
         return pub
 
@@ -77,16 +81,37 @@ class Extractor:
 
     # --- extraction -------------------------------------------------------
     @staticmethod
-    def _pdf_text(content: bytes) -> str:
+    def _pdf_text(content: bytes) -> tuple[str, Optional[str]]:
         from pypdf import PdfReader
 
         try:
             reader = PdfReader(io.BytesIO(content))
             parts = [page.extract_text() or "" for page in reader.pages]
-            return "\n".join(parts)[:MAX_CHARS]
+            text = "\n".join(parts)[:MAX_CHARS]
+            title = Extractor._pdf_title(reader, text)
+            return text, title
         except Exception as exc:
             print(f"  [extract] warning: PDF parse failed: {exc}")
-            return ""
+            return "", None
+
+    @staticmethod
+    def _pdf_title(reader, text: str) -> Optional[str]:
+        # Prefer embedded metadata title; fall back to the first substantial line of text,
+        # skipping bare dates/page furniture that often top a PDF cover page.
+        import re
+
+        meta_title = (getattr(reader.metadata, "title", None) or "").strip() if reader.metadata else ""
+        if meta_title and len(meta_title) > 4:
+            return meta_title[:160]
+        date_like = re.compile(
+            r"(?i)^((january|february|march|april|may|june|july|august|september|october|"
+            r"november|december)\s+\d{4}|\d{1,2}\s+\w+\s+\d{4}|\d{4})$"
+        )
+        for line in text.splitlines():
+            line = line.strip()
+            if len(line) > 10 and not date_like.match(line):
+                return line[:160]
+        return None
 
     @staticmethod
     def _html_text(content: bytes) -> tuple[str, Optional[str]]:

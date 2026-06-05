@@ -1,0 +1,9 @@
+# FinTech West branding - navy background, orange headings, white text.
+# Change the hexes here (and the constants in dashboard/app.py) to fine-tune the brand match.
+[theme]
+base = "dark"
+primaryColor = "#F47920"            # orange - buttons, selected nav, accents
+backgroundColor = "#0B1E3F"         # navy
+secondaryBackgroundColor = "#13294B" # lighter navy - sidebar, cards, inputs
+textColor = "#FFFFFF"               # white body text
+font = "sans serif"

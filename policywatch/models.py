@@ -40,6 +40,7 @@ class Publication:
     pub_type: Optional[str] = None
     date_published: Optional[str] = None  # ISO date string where known
     raw_text: Optional[str] = None        # populated by the extractor
+    always_include: bool = False          # manual/curated items: pre-tick in review
 
     @property
     def has_text(self) -> bool:
@@ -56,7 +57,8 @@ class Enrichment:
     relevance_to_ftw: str
     relevance_rating: str
     trend_signal_flag: str
-    key_points: list = field(default_factory=list)  # ~5 bullet points
+    key_points: list = field(default_factory=list)        # ~5 bullet points
+    affected_segments: list = field(default_factory=list)  # firm-type segments it affects
     notes: str = ""
 
 

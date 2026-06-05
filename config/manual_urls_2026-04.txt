@@ -1,0 +1,10 @@
+# Month-scoped manual URLs for April 2026 - curated items the automated feeds miss
+# (e.g. FCA publications that have aged out of the RSS feed). These are always pre-ticked.
+https://www.fca.org.uk/publication/consultation/cp26-13.pdf
+https://www.fca.org.uk/publication/policy/ps26-7.pdf
+https://www.fca.org.uk/publication/corporate/open-finance-roadmap.pdf
+https://www.fca.org.uk/publication/corporate/innovation-insights.pdf
+https://www.fca.org.uk/publications/techsprints/open-finance-mortgages-sme-finance
+https://www.legislation.gov.uk/uksi/2026/284/made
+https://assets.publishing.service.gov.uk/media/69e63339de262afd82fcf96e/Policy_note.pdf
+https://assets.publishing.service.gov.uk/media/69ce4dad019a4faf2745b2d2/A_Streamlined_Approach_to_Payment_Systems_Regulation_-_Consultation_Response.pdf

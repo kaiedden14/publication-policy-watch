@@ -25,6 +25,16 @@ _SUBTHEME_HINTS = {
     "Cybersecurity": ["cyber", "security breach", "fraud"],
 }
 
+# Dry-run mapping from sub-theme to an affected firm-type segment.
+_SUBTHEME_TO_SEGMENT = {
+    "Digital Assets / Crypto / Web3": "Crypto & Digital Assets",
+    "Payments & Open Banking": "Payments & Open Banking",
+    "AI in Finance": "Cross-sector",
+    "Consumer Protection": "Cross-sector",
+    "Operational Resilience": "RegTech & Compliance",
+    "Cybersecurity": "RegTech & Compliance",
+}
+
 
 class LLMClient(ABC):
     is_dry_run: bool = False
@@ -58,6 +68,7 @@ class DryRunClient(LLMClient):
             "sub_theme": sub_theme,
             "key_summary": f"[DRY RUN] {text[:200]}" if text else "[DRY RUN] No text extracted.",
             "key_points": points,
+            "affected_segments": [_SUBTHEME_TO_SEGMENT.get(sub_theme, "Cross-sector")],
             "relevance_to_ftw": "[DRY RUN] Placeholder relevance statement - set ANTHROPIC_API_KEY for real analysis.",
             "relevance_rating": "Medium",
             "trend_signal_flag": "[DRY RUN] Placeholder trend/signal flag.",

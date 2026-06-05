@@ -36,6 +36,8 @@ DOC_TYPE_MAP = {
 ORG_MAP = {
     "hm-treasury": "HM Treasury",
     "hm-revenue-customs": "HM Treasury",  # HMRC logged under HMT umbrella in tracker style
+    "competition-and-markets-authority": "CMA",
+    "department-for-science-innovation-and-technology": "Other",
 }
 
 
@@ -44,6 +46,7 @@ class GovUkSource(Source):
 
     def __init__(self, cfg: dict):
         self.organisations = cfg.get("organisations", [])
+        self.taxonomy = cfg.get("taxonomy")  # optional topic taxon filter (str or list)
         self.api_url = cfg.get("api_url", "https://www.gov.uk/api/search.json")
         self.base_url = cfg.get("base_url", "https://www.gov.uk")
         self.session = requests.Session()
@@ -54,13 +57,19 @@ class GovUkSource(Source):
             yield from self._discover_org(org, start, end)
 
     def _discover_org(self, org: str, start: date, end: date) -> Iterable[Publication]:
+        # Filter by the specific document types we care about (repeated param = OR). This
+        # captures consultations and policy papers as well as news/press/speeches, while
+        # excluding gov.uk noise (services, transparency data, FOI releases, etc.).
         params = {
             "filter_organisations": org,
-            "filter_content_purpose_supergroup": "news_and_communications",
+            "filter_content_store_document_type": list(DOC_TYPE_MAP.keys()),
             "order": "-public_timestamp",
-            "count": 100,
+            "count": 200,
             "fields": "title,link,public_timestamp,content_store_document_type",
         }
+        if self.taxonomy:
+            # Restrict to a topic taxon (e.g. Financial services) to cut non-finance noise.
+            params["filter_part_of_taxonomy_tree"] = self.taxonomy
         try:
             resp = self.session.get(self.api_url, params=params, timeout=30)
             resp.raise_for_status()
@@ -69,7 +78,7 @@ class GovUkSource(Source):
             print(f"  [govuk] warning: {org} query failed: {exc}")
             return
 
-        source_org = ORG_MAP.get(org, "HM Treasury")
+        source_org = ORG_MAP.get(org, "Other")
         for item in results:
             ts = item.get("public_timestamp")
             if not ts:

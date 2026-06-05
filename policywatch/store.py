@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -43,6 +44,7 @@ class Entry:
     sub_theme: str
     key_summary: str
     key_points: list = field(default_factory=list)
+    affected_segments: list = field(default_factory=list)
     relevance_to_ftw: str = ""
     relevance_rating: str = ""
     trend_signal_flag: str = ""
@@ -50,6 +52,7 @@ class Entry:
     month: str = ""          # YYYY-MM the entry is logged under
     discovered_at: str = ""
     published_at: str = ""
+    approved_by: str = ""    # audit trail: who approved the publish
 
     @classmethod
     def from_pub_enrichment(cls, pub: Publication, enr: Enrichment, month: str = "") -> "Entry":
@@ -65,6 +68,7 @@ class Entry:
             sub_theme=enr.sub_theme,
             key_summary=enr.key_summary,
             key_points=list(enr.key_points or []),
+            affected_segments=list(enr.affected_segments or []),
             relevance_to_ftw=enr.relevance_to_ftw,
             relevance_rating=enr.relevance_rating,
             trend_signal_flag=enr.trend_signal_flag,
@@ -91,6 +95,7 @@ class Entry:
             relevance_rating=self.relevance_rating,
             trend_signal_flag=self.trend_signal_flag,
             key_points=list(self.key_points or []),
+            affected_segments=list(self.affected_segments or []),
             notes=self.notes,
         )
 
@@ -107,11 +112,15 @@ class Store:
         return [Entry(**d) for d in data]
 
     def _save(self) -> None:
+        # Atomic write: serialise to a temp file then replace, so an interrupted run
+        # cannot leave a half-written (corrupt) store.json.
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(
+        tmp = self.path.with_suffix(self.path.suffix + ".tmp")
+        tmp.write_text(
             json.dumps([asdict(e) for e in self._entries], indent=2, ensure_ascii=False),
             encoding="utf-8",
         )
+        os.replace(tmp, self.path)
 
     # --- writes -----------------------------------------------------------
     def add_pending(self, entries: List[Entry]) -> int:
@@ -128,19 +137,23 @@ class Store:
         self._save()
         return added
 
-    def set_status(self, entry_id: str, status: str) -> Optional[Entry]:
+    def set_status(self, entry_id: str, status: str, approver: str = "") -> Optional[Entry]:
         if status not in STATUSES:
             raise ValueError(f"invalid status: {status}")
         entry = self.get(entry_id)
         if entry is None:
             return None
         entry.status = status
-        entry.published_at = _now_iso() if status == PUBLISHED else ""
+        if status == PUBLISHED:
+            entry.published_at = _now_iso()
+            entry.approved_by = approver or "unknown"
+        else:
+            entry.published_at = ""
         self._save()
         return entry
 
-    def approve(self, entry_id: str) -> Optional[Entry]:
-        return self.set_status(entry_id, PUBLISHED)
+    def approve(self, entry_id: str, approver: str = "") -> Optional[Entry]:
+        return self.set_status(entry_id, PUBLISHED, approver=approver)
 
     def reject(self, entry_id: str) -> Optional[Entry]:
         return self.set_status(entry_id, REJECTED)

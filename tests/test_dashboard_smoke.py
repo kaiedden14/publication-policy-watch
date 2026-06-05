@@ -24,6 +24,6 @@ def test_default_page_renders():
 
 def test_all_pages_render():
     at = _run()
-    for label in ["Latest Updates", "Quarterly Report", "Admin - Discover & Review"]:
+    for label in ["Latest Updates", "Quarterly Report", "Admin"]:
         at.sidebar.radio[0].set_value(label).run()
         assert not at.exception, f"exception on page: {label}"

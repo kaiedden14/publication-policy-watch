@@ -69,6 +69,17 @@ def validate(raw: dict, cfg: Config) -> Tuple[Enrichment, list[str]]:
         key_points = [str(raw["key_summary"]).strip()]
         warnings.append("key_points missing; derived a single point from key_summary")
 
+    # affected_segments: clean against the segment vocab; default to Cross-sector.
+    segments_vocab = vocab.get("segments", [])
+    raw_segments = _clean_points(raw.get("affected_segments"))
+    affected_segments: list[str] = []
+    for s in raw_segments:
+        chosen, _ = _coerce_choice(s, segments_vocab, "Cross-sector") if segments_vocab else (s, False)
+        if chosen not in affected_segments:
+            affected_segments.append(chosen)
+    if not affected_segments:
+        affected_segments = ["Cross-sector"]
+
     enrichment = Enrichment(
         primary_theme=primary,
         sub_theme=sub,
@@ -77,6 +88,7 @@ def validate(raw: dict, cfg: Config) -> Tuple[Enrichment, list[str]]:
         relevance_rating=rating,
         trend_signal_flag=str(raw["trend_signal_flag"]).strip(),
         key_points=key_points,
+        affected_segments=affected_segments,
         notes=str(raw.get("notes", "")).strip(),
     )
 

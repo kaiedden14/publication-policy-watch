@@ -41,18 +41,30 @@ class ManualSource(Source):
         self.urls_file = (repo_root / raw) if raw and not Path(raw).is_absolute() else (
             Path(raw) if raw else None
         )
+        # Per-month files live alongside the global one, e.g. config/manual_urls_2026-04.txt.
+        self.config_dir = self.urls_file.parent if self.urls_file else (repo_root / "config")
 
     def discover(self, start: date, end: date) -> Iterable[Publication]:
-        if not self.urls_file or not self.urls_file.exists():
-            return
-        for line in self.urls_file.read_text(encoding="utf-8").splitlines():
-            url = line.strip()
-            if not url or url.startswith("#"):
-                continue
-            yield Publication(
-                source_org=_org_from_url(url),
-                title=url,  # replaced with the real title after extraction
-                url=url,
-                pub_type=None,
-                date_published=None,
-            )
+        # The global list (persistent) plus an optional month-scoped list for back-fill.
+        files = []
+        if self.urls_file and self.urls_file.exists():
+            files.append(self.urls_file)
+        month_file = self.config_dir / f"manual_urls_{start:%Y-%m}.txt"
+        if month_file.exists():
+            files.append(month_file)
+
+        seen = set()
+        for fpath in files:
+            for line in fpath.read_text(encoding="utf-8").splitlines():
+                url = line.strip()
+                if not url or url.startswith("#") or url in seen:
+                    continue
+                seen.add(url)
+                yield Publication(
+                    source_org=_org_from_url(url),
+                    title=url,  # replaced with the real title after extraction
+                    url=url,
+                    pub_type=None,
+                    date_published=None,
+                    always_include=True,  # curated by hand -> pre-ticked in review
+                )

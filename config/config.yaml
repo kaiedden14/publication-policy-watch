@@ -1,0 +1,123 @@
+# Publication & Policy Watch - configuration
+# All paths are resolved relative to the repo root unless absolute.
+
+paths:
+  # The live tracker is READ-ONLY input. The tool never writes to it directly;
+  # it writes to a copy in output/ unless you explicitly pass --in-place.
+  tracker_source: "~/Library/Mobile Documents/com~apple~CloudDocs/MSc FINTECH/FinTech West/FinTech West Research.xlsx"
+  output_dir: "output"
+  cache_dir: ".cache"
+
+# Claude model used when an API key is present. No key -> automatic dry-run mode.
+llm:
+  model: "claude-sonnet-4-6"
+  max_tokens: 1500
+  # Static instruction/vocab block is prompt-cached to cut cost on repeated runs.
+  prompt_cache: true
+
+# Controlled vocabulary. The enricher is constrained to these values, and the
+# Primary Theme normalisation map fixes historic inconsistencies in the tracker.
+vocabulary:
+  source_orgs:
+    - FCA
+    - HM Treasury
+    - Bank of England
+    - PSR
+    - PRA
+    - CMA
+    - Industry Body
+    - Other
+  publication_types:
+    - Consultation Paper
+    - Policy Statement
+    - Discussion Paper
+    - Press Release
+    - News Story
+    - Research Report
+    - Market Study
+    - Speech
+    - Dear CEO Letter
+    - Guidance
+    - Other
+  primary_themes:
+    - Regulation & Policy
+    - Market Development & Trends
+    - FinTech Landscape & Environment
+  primary_theme_aliases:
+    Regulation: Regulation & Policy
+    "Regulation and Policy": Regulation & Policy
+  sub_themes:
+    - Payments & Open Banking
+    - Digital Assets / Crypto / Web3
+    - AI in Finance
+    - Consumer Protection
+    - Operational Resilience
+    - Cybersecurity
+    - Other
+  relevance_ratings:
+    - High
+    - Medium
+    - Low
+  # Firm-type segments a publication can affect. Members pick their segment to see only
+  # what hits them. "Cross-sector" = relevant to most/all fintech firms.
+  segments:
+    - Payments & Open Banking
+    - Lending & Credit
+    - Crypto & Digital Assets
+    - Wealth & Investment
+    - Insurtech
+    - RegTech & Compliance
+    - Cross-sector
+
+# Thematic priorities used to judge FinTech West relevance.
+thematic_focus:
+  - digital assets
+  - payments
+  - AI in finance
+  - consumer protection
+
+# Discovery sources. govuk uses the free gov.uk Search API; rss uses public feeds;
+# manual lets you paste URLs the connectors miss.
+sources:
+  govuk:
+    enabled: true
+    # gov.uk Search API organisation slugs. HMT/HMRC are the core; CMA and DSIT add the
+    # competition and AI-policy angles (both appeared in the original research tracker).
+    organisations:
+      - hm-treasury
+      - hm-revenue-customs
+      - competition-and-markets-authority
+      - department-for-science-innovation-and-technology
+    # Restrict gov.uk results to the "Financial services" topic taxon - this cuts the bulk of
+    # non-finance noise (e.g. Treasury spending, sanctions admin, DSIT non-finance AI) at the
+    # source. Remove/blank to pull all topics. Find taxon content_ids via the gov.uk content API
+    # (links.taxons on any tagged page).
+    taxonomy: "d7e02519-b7ba-4297-80a8-01cd0e5f2cb2"  # Financial services
+    api_url: "https://www.gov.uk/api/search.json"
+    base_url: "https://www.gov.uk"
+  rss:
+    enabled: true
+    feeds:
+      # Verified public feeds. RSS carries recent items, so these drive ongoing/live
+      # discovery; historical months are covered by gov.uk + the manual list.
+      - name: "FCA - News"
+        source_org: "FCA"
+        url: "https://www.fca.org.uk/news/rss.xml"
+      - name: "FCA - Publications"
+        source_org: "FCA"
+        url: "https://www.fca.org.uk/publications/rss.xml"
+      - name: "Bank of England - News"
+        source_org: "Bank of England"
+        url: "https://www.bankofengland.co.uk/rss/news"
+      - name: "Bank of England - Publications"
+        source_org: "Bank of England"
+        url: "https://www.bankofengland.co.uk/rss/publications"
+      - name: "Open Banking Limited - News"
+        source_org: "Industry Body"
+        url: "https://www.openbanking.org.uk/feed/"
+      # PSR has no public feed (and is migrating into the FCA); PRA content appears in the
+      # Bank of England feeds. Use the manual URL list for anything these miss.
+  manual:
+    enabled: true
+    # Optional file of URLs (one per line) to fold into discovery.
+    urls_file: "config/manual_urls.txt"
