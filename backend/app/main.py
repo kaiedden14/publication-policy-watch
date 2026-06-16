@@ -17,16 +17,27 @@ app = FastAPI(
     description="Regulatory-intelligence backend wrapping the policywatch agent pipeline.",
 )
 
-_origins = os.environ.get(
-    "FRONTEND_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
-).split(",")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[o.strip() for o in _origins if o.strip()],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# CORS. By default allow any origin (the read API is public, and write actions are guarded by
+# the X-Admin-Token header, not cookies). Set FRONTEND_ORIGINS to a comma-separated allow-list
+# to lock it down to specific domains instead. Vercel issues several URLs (production + previews),
+# so the open default avoids per-URL CORS breakage.
+_origins_env = os.environ.get("FRONTEND_ORIGINS", "").strip()
+if _origins_env and _origins_env != "*":
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[o.strip() for o in _origins_env.split(",") if o.strip()],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+else:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=False,  # required when using the "*" wildcard
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
 
 @app.on_event("startup")
