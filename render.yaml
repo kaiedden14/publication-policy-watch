@@ -1,0 +1,23 @@
+# Render blueprint for the FastAPI backend.
+# In Render: New + -> Blueprint -> connect this repo. Then set the four `sync: false`
+# env vars in the dashboard (see DEPLOY.md). Free tier; cold-starts after idle.
+services:
+  - type: web
+    name: policywatch-api
+    runtime: python
+    region: frankfurt          # EU; closest free region to the UK
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.7"
+      - key: DATABASE_URL        # Neon Postgres connection string
+        sync: false
+      - key: ANTHROPIC_API_KEY   # enables real analysis; omit for dry-run
+        sync: false
+      - key: ADMIN_TOKEN         # protects write endpoints (approve/publish/ingest)
+        sync: false
+      - key: FRONTEND_ORIGINS    # your Vercel URL, e.g. https://policywatch.vercel.app
+        sync: false

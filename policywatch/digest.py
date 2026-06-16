@@ -67,16 +67,16 @@ def build_segment_digest(
              f"in the last {since_days} days:", ""]
     for e in items:
         lines.append(f"## {e.title}")
-        lines.append(f"*{e.source_org} · {e.date_published or ''} · {e.relevance_rating} relevance*")
+        lines.append(f"*{e.source_org} · {e.date_published or ''} · {e.relevance_rating} priority*")
         lines.append("")
         for p in (e.key_points or [e.key_summary]):
             lines.append(f"- {p}")
         if e.relevance_to_ftw:
-            lines += ["", f"**What it means for you:** {e.relevance_to_ftw}"]
+            lines += ["", f"**What this means for you:** {e.relevance_to_ftw}"]
         if e.trend_signal_flag:
             lines.append(f"**Watch:** {e.trend_signal_flag}")
         if e.url:
-            lines.append(f"[Read the source]({e.url})")
+            lines.append(f"Read further at {e.url}")
         lines.append("")
     return "\n".join(lines).strip()
 

@@ -181,7 +181,7 @@ def cmd_digest(args) -> None:
 
 def cmd_publish(args) -> None:
     cfg = load_config(args.config)
-    entry = publish(cfg, args.id, in_place=args.in_place, approver=args.by)
+    entry = publish(cfg, args.id, approver=args.by)
     if entry is None:
         raise SystemExit(f"entry not found: {args.id}")
     print(f"Published {entry.id}: {entry.title}")
@@ -235,7 +235,8 @@ def build_parser() -> argparse.ArgumentParser:
     dg = sub.add_parser("digest", help="build a per-segment newsletter digest")
     dg.add_argument("--segment", required=True, help='e.g. "Payments & Open Banking"')
     dg.add_argument("--days", type=int, default=30, help="look-back window (default 30)")
-    dg.add_argument("--min-rating", default="Medium", choices=["High", "Medium", "Low"])
+    dg.add_argument("--min-rating", default="Medium", choices=["High", "Medium", "Low"],
+                    help="minimum priority to include (High/Medium/Low)")
     dg.add_argument("--out", default=None, help="output markdown path")
     dg.add_argument("--send", action="store_true", help="email via SMTP_* env vars")
     dg.add_argument("--to", action="append", help="recipient email (repeatable, with --send)")
@@ -250,8 +251,6 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("publish", help="publish an entry to the feed and tracker")
     p.add_argument("--id", required=True)
     p.add_argument("--by", default="cli", help="approver name (audit trail)")
-    p.add_argument("--in-place", action="store_true",
-                   help="append to the LIVE tracker instead of a copy (use with care)")
     p.set_defaults(func=cmd_publish)
 
     j = sub.add_parser("reject", help="reject an entry")

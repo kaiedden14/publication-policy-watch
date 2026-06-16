@@ -8,4 +8,14 @@ pyyaml>=6.0
 python-dotenv>=1.0
 anthropic>=0.40
 streamlit>=1.36
+
+# Backend API (product frontend)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlmodel>=0.0.22
+alembic>=1.13
+reportlab>=4.2
+python-multipart>=0.0.9
+httpx>=0.27
+psycopg[binary]>=3.2          # Postgres driver for hosted DB (Neon/Supabase) in deployment
 pytest>=8.0

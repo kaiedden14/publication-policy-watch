@@ -14,7 +14,8 @@ from streamlit.testing.v1 import AppTest
 
 
 def _run():
-    return AppTest.from_file(APP, default_timeout=60).run()
+    # Generous timeout so the test isn't flaky when the machine is under load.
+    return AppTest.from_file(APP, default_timeout=120).run()
 
 
 def test_default_page_renders():

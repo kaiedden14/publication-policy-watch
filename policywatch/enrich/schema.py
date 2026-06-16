@@ -89,6 +89,7 @@ def validate(raw: dict, cfg: Config) -> Tuple[Enrichment, list[str]]:
         trend_signal_flag=str(raw["trend_signal_flag"]).strip(),
         key_points=key_points,
         affected_segments=affected_segments,
+        title=str(raw.get("title", "")).strip(),
         notes=str(raw.get("notes", "")).strip(),
     )
 

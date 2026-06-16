@@ -64,6 +64,7 @@ class DryRunClient(LLMClient):
             "[DRY RUN] Placeholder key point - set ANTHROPIC_API_KEY for real analysis."
         ]
         return {
+            "title": pub.title,  # dry-run keeps the extracted title
             "primary_theme": "Regulation & Policy",
             "sub_theme": sub_theme,
             "key_summary": f"[DRY RUN] {text[:200]}" if text else "[DRY RUN] No text extracted.",

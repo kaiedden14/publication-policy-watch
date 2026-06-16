@@ -5,7 +5,9 @@ so both interfaces call the same code paths:
 
   discover_candidates  -> find publications for a month
   enrich_to_pending    -> extract + enrich + write drafts to the store as 'pending'
-  publish              -> mark published in the store AND append to the tracker copy
+  publish              -> mark published in the store (store.json is the single source of truth)
+
+The dashboard runs entirely off the JSON store; the Excel tracker is not a dependency.
 """
 
 from __future__ import annotations
@@ -16,10 +18,18 @@ from typing import Callable, List, Optional
 from .config import Config
 from .enrich import Enricher
 from .extract import Extractor
-from .models import Publication, TrackerRow
+from .models import Publication
 from .sources import discover_month
 from .store import Entry, Store
-from .tracker import Tracker
+
+
+def month_label(month_str: str) -> str:
+    """'2026-04' -> 'April 2026'. Empty string if it can't be parsed."""
+    try:
+        y, m = month_str.split("-")
+        return date(int(y), int(m), 1).strftime("%B %Y")
+    except Exception:
+        return ""
 
 
 def get_store(cfg: Config) -> Store:
@@ -75,6 +85,12 @@ def enrich_to_pending(
             progress(f"{pub.source_org}: {pub.title[:70]}")
         extractor.populate(pub)
         enrichment, _warnings = enricher.enrich(pub)
+        # Prefer the model's cleaned-up official title over the raw PDF/HTML extraction.
+        if enrichment.title:
+            pub.title = enrichment.title
+        # Stamp the publication month from the run's --month (no Excel dependency).
+        if not pub.date_published:
+            pub.date_published = month_label(month_str)
         entries.append(Entry.from_pub_enrichment(pub, enrichment, month=month_str))
 
     store.add_pending(entries)
@@ -95,30 +111,10 @@ def run_cycle(cfg: Config, year: int, month: int, month_str: str) -> int:
     return after - before
 
 
-def publish(cfg: Config, entry_id: str, in_place: bool = False, approver: str = "") -> Optional[Entry]:
-    """Mark an entry published and append it to the tracker (a copy by default)."""
-    from .store import PUBLISHED
-
-    store = get_store(cfg)
-    entry = store.get(entry_id)
-    if entry is None:
-        return None
-    if entry.status == PUBLISHED:
-        return entry  # already published; do not append again
-
-    month = int(entry.month.split("-")[1]) if entry.month else date.today().month
-    if in_place:
-        tracker = Tracker(cfg.tracker_source)
-    else:
-        tracker = Tracker.open_or_copy(cfg.tracker_source, cfg.output_dir)
-    row = TrackerRow(publication=entry.to_publication(), enrichment=entry.to_enrichment())
-    tracker.append_rows(month, [row], logged=date.today())
-    # Refresh the Trend Tracker tab from all published entries plus this one.
-    published = store.list(status=PUBLISHED) + [entry]
-    tracker.update_trend_tracker(published)
-    tracker.save()
-
-    return store.approve(entry_id, approver=approver)
+def publish(cfg: Config, entry_id: str, approver: str = "") -> Optional[Entry]:
+    """Mark an entry published in the store. The store is the single source of truth for the
+    dashboard - no Excel tracker is written."""
+    return get_store(cfg).approve(entry_id, approver=approver)
 
 
 def reject(cfg: Config, entry_id: str) -> Optional[Entry]:

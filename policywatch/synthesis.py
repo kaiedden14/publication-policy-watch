@@ -88,6 +88,11 @@ def synthesise_quarter(cfg: Config, year: int, quarter: int) -> str:
         raise ValueError("quarter must be 1-4")
     store = Store(cfg.store_path)
     entries = _quarter_entries(store, year, quarter)
+    return synthesise_from_entries(cfg, entries, year, quarter)
+
+
+def synthesise_from_entries(cfg: Config, entries: List[Entry], year: int, quarter: int) -> str:
+    """Same synthesis with caller-supplied entries (e.g. from a database). Logic unchanged."""
     if not entries:
         return (
             f"# Q{quarter} {year}\n\nNo published items yet for this quarter. "

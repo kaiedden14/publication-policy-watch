@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Publication & Policy Watch - light analyst aesthetic.
+   Neutral base: zinc/slate. Single action accent: FinTech West orange.
+   Semantic colours reserved for status only. */
+@theme {
+  --color-bg: #f8fafc;            /* slate-50 page background */
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;        /* slate-200 */
+  --color-muted: #64748b;         /* slate-500 */
+  --color-ink: #0f172a;           /* slate-900 */
+  --color-ink-soft: #334155;      /* slate-700 */
+
+  --color-accent: #f47920;        /* action accent (orange) */
+  --color-accent-fg: #ffffff;
+  --color-accent-soft: #fff4ec;
+
+  --color-ok: #16a34a;            /* published / processed */
+  --color-warn: #d97706;          /* upcoming deadline (amber) */
+  --color-danger: #dc2626;        /* failed */
+  --color-info: #2563eb;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html, body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}

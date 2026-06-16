@@ -12,15 +12,17 @@ from typing import Any
 
 import yaml
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_CONFIG_PATH = REPO_ROOT / "config" / "config.yaml"
+
+# Load the repo-root .env explicitly so the key is found regardless of the working
+# directory (Streamlit, cron, or running from elsewhere all work).
 try:
     from dotenv import load_dotenv
 
-    load_dotenv()
+    load_dotenv(REPO_ROOT / ".env")
 except Exception:  # python-dotenv is optional at runtime
     pass
-
-REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_CONFIG_PATH = REPO_ROOT / "config" / "config.yaml"
 
 
 class Config:

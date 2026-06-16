@@ -1,0 +1,262 @@
+[
+  {
+    "id": "226fc31c7a8b",
+    "status": "published",
+    "source_org": "FCA",
+    "title": "CP26/13: Cryptoasset Perimeter Guidance",
+    "url": "https://www.fca.org.uk/publication/consultation/cp26-13.pdf",
+    "pub_type": "Other",
+    "date_published": "April 2026",
+    "primary_theme": "Regulation & Policy",
+    "sub_theme": "Digital Assets / Crypto / Web3",
+    "key_summary": "The Financial Conduct Authority (FCA) is consulting on draft Perimeter Guidance Manual (PERG) text to clarify which cryptoasset activities will require authorisation under the new FSMA-based regime commencing 25 October 2027, giving firms a structured framework to determine their permissions ahead of a 30 September 2026 to 28 February 2027 application window.",
+    "key_points": [
+      "New regulated cryptoasset activities - including operating a trading platform, dealing, arranging, safeguarding, stablecoin issuance, and arranging staking - come into force on 25 October 2027 under the Financial Services and Markets Act 2000 (Cryptoassets) Regulations 2026.",
+      "Firms currently registered under the Money Laundering Regulations (MLRs) will need to obtain FSMA Part 4A permission; MLR-registered firms that apply during the application window (30 September 2026 to 28 February 2027) may continue operating under savings provisions until their application is determined.",
+      "The consultation paper (CP) closes on 3 June 2026 and final guidance is expected in September 2026.",
+      "The guidance addresses decentralised and automated models explicitly, stating that smart contracts or blockchain-based features do not automatically place an activity outside the regulatory perimeter - substance and the role of an identifiable person determine perimeter status.",
+      "Breaching the general prohibition is a criminal offence carrying up to two years imprisonment, an unlimited fine, or both, and renders agreements with unauthorised persons unenforceable."
+    ],
+    "affected_segments": [
+      "Crypto & Digital Assets",
+      "Payments & Open Banking",
+      "RegTech & Compliance"
+    ],
+    "relevance_to_ftw": "Directly material for any FinTech West member active in cryptoassets - whether operating exchanges, custody services, staking platforms, or issuing stablecoins. Firms currently holding only MLR registration must now plan for full FSMA authorisation; the application window opens 30 September 2026, giving South West crypto firms roughly five months from final guidance to submit. RegTech and compliance firms advising crypto clients will need to understand the new PERG chapter to support perimeter analysis and authorisation applications. Payments-adjacent firms exploring tokenised payments or stablecoin rails should also note that the stablecoin issuance activity and the interaction with evolving payments legislation are flagged as areas subject to further legislative change.",
+    "relevance_rating": "High",
+    "trend_signal_flag": "Signals the UK cryptoasset regime is moving from an anti-money laundering registration model to full FSMA authorisation, completing a multi-year regulatory build-out. The explicit treatment of decentralised and automated models indicates regulators are closing perceived gaps in perimeter coverage as the sector matures.",
+    "notes": "Respond to CP by 3 June 2026. FinTech West may wish to coordinate a sector response or facilitate member submissions. Monitor FCA publication of final guidance in September 2026 and track any legislative amendments to the stablecoin and payments framework that could alter perimeter positions.",
+    "month": "2026-04",
+    "discovered_at": "2026-06-08T15:10:28+00:00",
+    "published_at": "2026-06-08T17:31:12+00:00",
+    "approved_by": "Kai"
+  },
+  {
+    "id": "82a75d8eb99a",
+    "status": "published",
+    "source_org": "FCA",
+    "title": "PS26/7: Progressing Fund Tokenisation",
+    "url": "https://www.fca.org.uk/publication/policy/ps26-7.pdf",
+    "pub_type": "Other",
+    "date_published": "April 2026",
+    "primary_theme": "Regulation & Policy",
+    "sub_theme": "Digital Assets / Crypto / Web3",
+    "key_summary": "The Financial Conduct Authority (FCA) has finalised rules and guidance enabling tokenised authorised funds and a new optional direct-to-fund dealing model, taking effect immediately, marking a concrete regulatory step toward distributed ledger technology (DLT)-based fund operations in the UK.",
+    "key_points": [
+      "New Handbook guidance and rules on tokenised authorised funds and a direct-to-fund (D2F) dealing model take effect immediately following consultation on CP25/28.",
+      "On-chain transaction records may now serve as primary books and records for unit deals; firms need not maintain duplicate off-chain mirror records where operational resilience requirements are met.",
+      "The D2F model is optional and applicable to both conventional and tokenised authorised funds, enabling single-stage unit issuance and supporting atomic on-chain settlement.",
+      "The FCA is open to applications to waive or modify rules to allow stablecoins to settle unit deals on an interim basis ahead of the full cryptoasset regime commencing in October 2027.",
+      "Firms managing umbrella funds wishing to use omnibus Issues and Cancellations Accounts (IACs) must individually assess compliance with protected cell legislation, with potential OEIC Regulation amendments being explored with HM Treasury (HMT)."
+    ],
+    "affected_segments": [
+      "Crypto & Digital Assets",
+      "Wealth & Investment",
+      "RegTech & Compliance"
+    ],
+    "relevance_to_ftw": "Directly relevant to South West FinTech firms operating in or serving the asset management, digital assets, and fund technology space. Firms building DLT infrastructure, tokenisation platforms, stablecoin settlement solutions, or custody and transfer agent services will need to assess the new guidance immediately. RegTech firms supporting fund compliance and depositary oversight should note the updated reconciliation requirements and AML responsibility clarifications under D2F. The interim stablecoin waiver pathway is a live commercial opportunity for firms already developing on-chain fund settlement propositions.",
+    "relevance_rating": "High",
+    "trend_signal_flag": "Signals the FCA is actively dismantling regulatory barriers to DLT adoption in regulated fund structures, consistent with its 2025-2030 Strategy and the broader UK Wholesale Financial Markets Digital Strategy. The October 2027 cryptoasset regime commencement date is becoming a key regulatory horizon across multiple workstreams.",
+    "notes": "Monitor CP26/13 (FCA consultation on cryptoasset regime guidance, responses due 3 June 2026) and HMT Investment Management Taskforce outputs. Watch for progress on OEIC Regulation amendments to support broader D2F adoption.",
+    "month": "2026-04",
+    "discovered_at": "2026-06-08T15:10:57+00:00",
+    "published_at": "2026-06-08T17:31:03+00:00",
+    "approved_by": "Kai"
+  },
+  {
+    "id": "4d268e983980",
+    "status": "published",
+    "source_org": "FCA",
+    "title": "Open finance: Our vision for a smart data future",
+    "url": "https://www.fca.org.uk/publication/corporate/open-finance-roadmap.pdf",
+    "pub_type": "Other",
+    "date_published": "April 2026",
+    "primary_theme": "Regulation & Policy",
+    "sub_theme": "Payments & Open Banking",
+    "key_summary": "The Financial Conduct Authority (FCA) has published a roadmap to 2030 setting out a structured programme to develop open finance in the UK, with priority use cases in SME lending and mortgages, a Q4 2026 discussion paper on the first scheme, and a commitment to work with HM Treasury (HMT) on a long-term regulatory framework from 2027.",
+    "key_points": [
+      "The FCA is prioritising two initial use cases - SME lending and mortgages - as the first areas where open finance will be developed and tested, building on TechSprints already completed in November 2025 to February 2026.",
+      "A PolicySprint in Q2 2026 and targeted industry engagement will determine what regulatory intervention is needed; a PRISM taskforce will report by Q3 2026 on use-case impacts.",
+      "A discussion paper on the first open finance scheme is due in Q4 2026, with a long-term regulatory framework to be developed in collaboration with HMT from 2027.",
+      "The roadmap identifies key barriers including consumer data-sharing concerns, fragmented regulatory oversight, unclear incentive structures for firms, and lack of shared infrastructure investment.",
+      "Open finance is framed within the Government's Smart Data Strategy and supported by the Data (Use and Access) Act 2025, with the FCA citing McKinsey estimates of up to 1-1.5% of UK GDP uplift by 2030 and a combined open banking and open finance impact of £7.4 billion per year within five years."
+    ],
+    "affected_segments": [
+      "Payments & Open Banking",
+      "Lending & Credit",
+      "Wealth & Investment",
+      "Insurtech",
+      "RegTech & Compliance",
+      "Cross-sector"
+    ],
+    "relevance_to_ftw": "This is directly material to a wide range of FinTech West members. Firms in payments and open banking need to track the 2026 engagement milestones - particularly the Q2 PolicySprint and Q4 discussion paper - as early inputs. Lending and credit fintechs are named explicitly as priority beneficiaries through the SME lending use case, and mortgage-related firms are a second named priority. Wealth and investment fintechs should note the case studies on personalised investment and debt management. RegTech firms will find relevance in the FCA's stated intention to use open finance data to shift towards outcomes-based, data-driven supervision. South West fintechs with SME-facing products or data-sharing infrastructure are well placed to engage with the FCA's Innovation Hub, Smart Data Accelerator, and the PRISM taskforce.",
+    "relevance_rating": "High",
+    "trend_signal_flag": "This roadmap marks a deliberate shift from open banking to a broader open finance agenda as UK policy priority, with AI-enhanced data sharing and agentic payments explicitly referenced as future capabilities - signalling that data portability and consent-based infrastructure will increasingly underpin the competitive landscape across financial services.",
+    "notes": "FinTech West members should consider responding to the Q2 2026 PolicySprint and monitoring the Q4 2026 discussion paper. Contact OpenFinanceRoadmap@fca.org.uk to engage directly. Consider organising a member briefing aligned to the Q2 timeline.",
+    "month": "2026-04",
+    "discovered_at": "2026-06-08T15:11:25+00:00",
+    "published_at": "2026-06-08T17:30:52+00:00",
+    "approved_by": "Kai"
+  },
+  {
+    "id": "835db5add7e1",
+    "status": "published",
+    "source_org": "FCA",
+    "title": "Innovation Insights",
+    "url": "https://www.fca.org.uk/publication/corporate/innovation-insights.pdf",
+    "pub_type": "Other",
+    "date_published": "April 2026",
+    "primary_theme": "FinTech Landscape & Environment",
+    "sub_theme": "Other",
+    "key_summary": "The Financial Conduct Authority (FCA) sets out the state of the UK FinTech market and its innovation services in 2025, highlighting surging demand from digital assets and AI firms, a 49% rise in Sandbox and Innovation Pathways applications, and a 2026-27 agenda that will prioritise regional ecosystem engagement, stablecoin cohort testing, and expanded Scale-up Unit support.",
+    "key_points": [
+      "Applications to the Regulatory Sandbox and Innovation Pathways rose 49% in 2025 to 194, with payments and digital assets accounting for 35% of applications - the largest single category - driven partly by firms seeking clarity ahead of the cryptoasset Authorisations gateway opening in September 2026.",
+      "31% of all applications involved AI and 18% used distributed ledger technology; RegTech firms accounted for 38% of Supercharged Sandbox applications, reflecting strong appetite for supervised AI-enabled business model testing.",
+      "The UK received $15bn in disclosed FinTech deal value across 445 deals in 2025, second only to the US, with capital concentrated in firms aged 6-20 years and US investors deploying 79% of capital in the UK's top 15 deals.",
+      "For 2026-27, the FCA plans to increase engagement with regional and local FinTech ecosystems, launch a solo-regulated Scale-up Unit, expand cohort-based stablecoin sandbox testing, and encourage greater incumbent participation in innovation services.",
+      "Business models the FCA is less likely to support include conventional payments and remittances, traditional digital personal finance tools, BNPL and P2P lending where propositions are no longer genuinely innovative, and tokenisation use cases lacking clear consumer benefit or testing plans."
+    ],
+    "affected_segments": [
+      "Crypto & Digital Assets",
+      "Payments & Open Banking",
+      "Wealth & Investment",
+      "RegTech & Compliance",
+      "Lending & Credit"
+    ],
+    "relevance_to_ftw": "Directly relevant to South West FinTech firms at any stage of their lifecycle. The FCA's explicit commitment to increasing regional ecosystem engagement in 2026-27 creates a potential opening for FinTech West to facilitate connections between South West firms and FCA innovation services. Firms working in digital assets, AI-enabled compliance, automated advice, or open finance should note the September 2026 cryptoasset Authorisations gateway deadline and the availability of the Supercharged Sandbox and Scale-up Unit. Early-stage South West firms with fewer than 10 employees - the profile of 87% of applicants - are squarely within the intended audience for Innovation Pathways and the Regulatory Sandbox.",
+    "relevance_rating": "High",
+    "trend_signal_flag": "The FCA's shift toward cohort-based, evidence-driven sandbox testing - and its explicit de-prioritisation of commoditised models - signals a maturing innovation policy framework that rewards regulatory readiness and clear consumer benefit over novelty alone. This aligns with a broader international move away from broad innovation mandates toward structured, outcomes-focused pilots.",
+    "notes": "FinTech West should monitor the FCA's regional engagement programme for 2026-27 and consider proactive outreach to participate. Members preparing cryptoasset applications should note the September 2026 Authorisations gateway opening as a key deadline.",
+    "month": "2026-04",
+    "discovered_at": "2026-06-08T15:11:48+00:00",
+    "published_at": "2026-06-08T17:29:17+00:00",
+    "approved_by": "Kai"
+  },
+  {
+    "id": "d675b335401b",
+    "status": "published",
+    "source_org": "FCA",
+    "title": "Open finance TechSprints: mortgages and SME finance",
+    "url": "https://www.fca.org.uk/publications/techsprints/open-finance-mortgages-sme-finance",
+    "pub_type": "Other",
+    "date_published": "April 2026",
+    "primary_theme": "Market Development & Trends",
+    "sub_theme": "Payments & Open Banking",
+    "key_summary": "The Financial Conduct Authority (FCA) has published findings from two TechSprints on open finance for mortgages and SME lending, revealing that shared data infrastructure, portable consent frameworks, and AI integration are the critical enablers for open finance to deliver real value.",
+    "key_points": [
+      "17 firms participated across two TechSprints run between November 2025 and February 2026, generating over 92,000 data calls using synthetic data in a secure environment.",
+      "Key insight: innovation depends not only on data access but on shared infrastructure, interoperability standards, and trust mechanisms - participants using the same datasets produced very different propositions.",
+      "The TechSprints identified a growing interdependency between open finance and AI, with open finance data potentially providing the trusted, permissioned foundation AI-driven services require.",
+      "Portable, reusable data and clear consent and identity verification frameworks are identified as prerequisites for open finance to scale across mortgage and SME lending use cases.",
+      "Participants included major institutions (Monzo, NatWest, Mastercard, Sage) alongside specialist FinTechs and Bournemouth University, signalling broad ecosystem engagement."
+    ],
+    "affected_segments": [
+      "Payments & Open Banking",
+      "Lending & Credit",
+      "RegTech & Compliance"
+    ],
+    "relevance_to_ftw": "Directly relevant to South West FinTech firms operating in lending, open banking, and RegTech. The inclusion of Bournemouth University signals academic-industry collaboration opportunities in the region. Firms building SME lending, mortgage decisioning, or consent/identity infrastructure should review the FCA's published evidence on where frictions remain and what standards are likely to be needed - this evidence base is likely to inform forthcoming FCA open finance policy.",
+    "relevance_rating": "High",
+    "trend_signal_flag": "Signals the FCA is building an evidence-led policy foundation for open finance regulation, with AI-data integration and portable consent as emerging focal points - firms should expect these themes to shape future regulatory requirements.",
+    "notes": "Monitor the FCA's Smart Data Accelerator for follow-on policy consultations. South West firms - particularly those in lending and RegTech - may wish to engage with the showcased solutions and consider participation in future TechSprint rounds.",
+    "month": "2026-04",
+    "discovered_at": "2026-06-08T15:12:06+00:00",
+    "published_at": "2026-06-08T17:28:05+00:00",
+    "approved_by": "Kai"
+  },
+  {
+    "id": "7fb32f286e20",
+    "status": "rejected",
+    "source_org": "HM Treasury",
+    "title": "The Digital Markets, Competition and Consumers Act 2024 (Commencement No. 3 and Transitional Provisions) Regulations 2026",
+    "url": "https://www.legislation.gov.uk/uksi/2026/284/made",
+    "pub_type": "Other",
+    "date_published": "April 2026",
+    "primary_theme": "Regulation & Policy",
+    "sub_theme": "Consumer Protection",
+    "key_summary": "The Alternative Dispute Resolution (ADR) provisions of the Digital Markets, Competition and Consumers Act 2024 come into force on 6 April 2026, introducing new accreditation requirements and fee prohibitions for ADR providers, with a transitional window running to 5 October 2026 for disputes already under way.",
+    "key_points": [
+      "Chapter 4 of Part 4 of the Digital Markets, Competition and Consumers Act 2024 - covering ADR for consumer contract disputes - comes into force on 6 April 2026.",
+      "From that date, ADR providers must be accredited and are prohibited from charging fees to consumers, subject to transitional relief.",
+      "Transitional provisions allow ADR that started between 6 April 2026 and 5 October 2026 to continue under existing arrangements without triggering the new prohibitions, provided accreditation applications are submitted before 5 October 2026.",
+      "The transitional window closes on 5 October 2026, or earlier if an accreditation application under section 296 of the Act is granted, refused, or withdrawn.",
+      "Schedules 25 to 27, covering exempt ADR providers, accreditation criteria, and consequential amendments, also commence on 6 April 2026."
+    ],
+    "affected_segments": [
+      "Cross-sector",
+      "RegTech & Compliance"
+    ],
+    "relevance_to_ftw": "FinTech firms operating consumer-facing products - including payments, lending, and digital asset services - that currently use or operate ADR schemes need to confirm whether their ADR provider holds, or is applying for, accreditation before 5 October 2026. Firms acting as or commissioning ADR providers must review compliance with the new fee prohibition and accreditation requirements. RegTech and compliance teams in the South West should update their consumer disputes frameworks accordingly.",
+    "relevance_rating": "Medium",
+    "trend_signal_flag": "Signals the progressive commencement of the Digital Markets, Competition and Consumers Act 2024's consumer protection reforms, with the ADR framework being the latest tranche activated; further commencement instruments bringing remaining provisions into force should be anticipated.",
+    "notes": "Firms should confirm their ADR provider's accreditation status and, if applicable, submit applications before 5 October 2026 to benefit from transitional relief.",
+    "month": "2026-04",
+    "discovered_at": "2026-06-08T15:12:22+00:00",
+    "published_at": "",
+    "approved_by": ""
+  },
+  {
+    "id": "548ecb7fbc00",
+    "status": "published",
+    "source_org": "HM Treasury",
+    "title": "Draft statutory instrument amending the Financial Services and Markets Act 2000 (Cryptoassets) Regulations 2026 - Policy Note",
+    "url": "https://assets.publishing.service.gov.uk/media/69e63339de262afd82fcf96e/Policy_note.pdf",
+    "pub_type": "Other",
+    "date_published": "April 2026",
+    "primary_theme": "Regulation & Policy",
+    "sub_theme": "Digital Assets / Crypto / Web3",
+    "key_summary": "HM Treasury (HMT) is amending the UK cryptoasset regulatory regime to carve UK-issued qualifying stablecoins out of the dealing and arranging perimeter ahead of planned payments services reforms, reducing near-term authorisation burdens for stablecoin payment firms while retaining safeguarding requirements and keeping lending and borrowing activities within scope.",
+    "key_points": [
+      "UK-issued qualifying stablecoin (UKQS) will be carved out of the regulated activities of dealing and arranging under the Financial Services and Markets Act 2000 (Cryptoassets) Regulations 2026, to avoid firms needing dual authorisation before payments services reforms are completed by October 2027",
+      "UKQS lending and borrowing activities remain within the dealing perimeter so the Financial Conduct Authority (FCA) can address associated consumer risks; frictions for collateral arrangements are acknowledged and HMT intends to mitigate these in the final statutory instrument",
+      "Firms providing UKQS payment services must still obtain cryptoasset safeguarding permissions under regulation 9N; HMT intends to consult on moving safeguarding into the payments regime when reforms are complete",
+      "Additional proposals address proprietary trading and market-making by UK-based firms (to prevent competitive disadvantage versus overseas firms) and correct a gap in exemptions for central securities depository nominee companies holding cryptoassets",
+      "Industry feedback on the draft provisions is invited until close of business on Friday 22 May 2026, with responses to cryptoasset.legislation@hmtreasury.gov.uk"
+    ],
+    "affected_segments": [
+      "Crypto & Digital Assets",
+      "Payments & Open Banking",
+      "RegTech & Compliance"
+    ],
+    "relevance_to_ftw": "Directly relevant to any South West firm building stablecoin payment services or operating within the crypto regime. The carve-out from dealing and arranging reduces the near-term authorisation burden for UKQS payment firms ahead of the October 2027 deadline, but the retained safeguarding requirement means firms still need FCA permissions in that area. Crypto-native firms involved in market-making or trading on their own account also benefit from the proprietary trading fix. RegTech and compliance firms advising on crypto perimeter questions should note the clarified scope and the forthcoming payments services consultation.",
+    "relevance_rating": "High",
+    "trend_signal_flag": "Signals that the UK government is actively refining its crypto regime in response to industry feedback, prioritising competitiveness and a streamlined path for stablecoin payments ahead of broader payments modernisation - expect further regulatory movement as the payments services consultation arrives in Q2 2026.",
+    "notes": "FinTech West members with stablecoin or crypto payments activity should consider responding to the HMT informal consultation before 22 May 2026. Monitor the forthcoming payments services consultation for the fuller stablecoin payments framework.",
+    "month": "2026-04",
+    "discovered_at": "2026-06-08T15:12:42+00:00",
+    "published_at": "2026-06-08T16:57:48+00:00",
+    "approved_by": "admin"
+  },
+  {
+    "id": "801ece71082c",
+    "status": "published",
+    "source_org": "HM Treasury",
+    "title": "A Streamlined Approach to Payment Systems Regulation - Consultation Response",
+    "url": "https://assets.publishing.service.gov.uk/media/69ce4dad019a4faf2745b2d2/A_Streamlined_Approach_to_Payment_Systems_Regulation_-_Consultation_Response.pdf",
+    "pub_type": "Other",
+    "date_published": "April 2026",
+    "primary_theme": "Regulation & Policy",
+    "sub_theme": "Payments & Open Banking",
+    "key_summary": "HM Treasury (HMT) confirms it will proceed with abolishing the Payment Systems Regulator (PSR) and transferring its functions, objectives, and powers to the Financial Conduct Authority (FCA), requiring primary legislation, with transitional arrangements already under way.",
+    "key_points": [
+      "HMT confirms the PSR will be abolished and its functions, statutory objectives, and regulatory powers transferred entirely to the FCA, following broadly supportive consultation responses from 30 respondents.",
+      "Primary legislation is required to deliver the change; HMT will provide further details on parliamentary timing in due course, with the FCA and PSR already working on operational readiness in the interim.",
+      "The FCA will inherit the PSR's objectives to promote competition, innovation, and service-user interests, with the FCA's secondary international competitiveness and growth objective also applied to payment systems regulation.",
+      "Existing PSR requirements - including the mandatory reimbursement regime for Authorised Push Payment (APP) fraud - will transfer to the FCA via transitional provisions, with consumer protection and fraud prevention remaining a stated priority.",
+      "Secondary legislation under the Data (Use and Access) Act 2025 is being prepared to give the FCA oversight of the Open Banking ecosystem, delivering the commitment made in the National Payments Vision."
+    ],
+    "affected_segments": [
+      "Payments & Open Banking",
+      "RegTech & Compliance",
+      "Cross-sector"
+    ],
+    "relevance_to_ftw": "This is a foundational structural change for any firm operating in payments in the UK. South West payments fintechs and Open Banking providers will need to monitor how the FCA applies its inherited PSR powers, particularly on access to payment systems, APP fraud reimbursement obligations, and the future Open Banking regulatory framework. Firms currently engaging with the PSR on directions, requirements, or policy initiatives should track how those are transferred and whether the FCA's approach - including guidance it will publish on its use of powers - alters compliance expectations.",
+    "relevance_rating": "High",
+    "trend_signal_flag": "Signals a sustained regulatory consolidation drive in the UK, reducing the number of sector-specific bodies in favour of broader FCA remit - a trend that may extend to other specialist regulators and will reshape the supervisory landscape for payments and Open Banking firms.",
+    "notes": "Monitor HMT's further announcement on parliamentary timing for primary legislation. Track FCA and PSR joint publications on operational readiness, and watch for secondary legislation under the Data (Use and Access) Act 2025 on the Open Banking regulatory framework.",
+    "month": "2026-04",
+    "discovered_at": "2026-06-08T15:13:15+00:00",
+    "published_at": "2026-06-08T16:06:02+00:00",
+    "approved_by": "Kai"
+  }
+]

@@ -59,6 +59,7 @@ class Enrichment:
     trend_signal_flag: str
     key_points: list = field(default_factory=list)        # ~5 bullet points
     affected_segments: list = field(default_factory=list)  # firm-type segments it affects
+    title: str = ""           # the official publication title (cleans up PDF/HTML extraction)
     notes: str = ""
 
 

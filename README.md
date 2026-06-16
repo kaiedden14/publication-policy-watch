@@ -7,6 +7,48 @@ research tracker - turning a manual monthly pipeline into a reviewable, repeatab
 This repository is the **Phase 1 prototype**: the *Enrich + Log* core plus discovery and a
 human-review gate. See [`docs/proposal.md`](docs/proposal.md) for the full vision and roadmap.
 
+---
+
+## Product app (FastAPI + Next.js)
+
+A product-grade web app now wraps the agent: a **FastAPI** backend (`backend/`) exposing a JSON
+API over the existing `policywatch` pipeline (untouched, via `backend/app/agent/facade.py`), and a
+**Next.js + TypeScript + Tailwind** frontend (`frontend/`) with five views — dashboard, document
+library (search/filter + add by URL or file), document detail, regulatory timeline, and quarterly
+reports with **server-side PDF export**. SQLite is the store (`output/policywatch.db`); the Streamlit
+app + CLI remain as legacy.
+
+### Run it
+
+```bash
+# 1. Backend  (http://localhost:8000  - interactive docs at /docs)
+cd ~/Documents/publication-policy-watch && source .venv/bin/activate
+pip install -r requirements.txt
+python scripts/import_store.py            # one-time: migrate store.json -> DB
+uvicorn backend.app.main:app --reload
+
+# 2. Frontend (http://localhost:3000)  - in a second terminal
+cd ~/Documents/publication-policy-watch/frontend
+npm install
+npm run dev
+```
+
+Real Claude analysis needs `ANTHROPIC_API_KEY` in `.env` (as before); without it the agent runs
+in free dry-run mode. Optional `ADMIN_TOKEN` (backend) + `NEXT_PUBLIC_ADMIN_TOKEN` (frontend) gate
+the mutating actions.
+
+### Tests
+```bash
+pytest backend/tests -q        # API + services (in-memory DB, dry-run agent)
+```
+
+### Deploy (off your machine)
+Run it as three free services — Neon Postgres + Render (backend) + Vercel (frontend) — so the team
+just opens a URL. The backend auto-seeds the 8 real documents on first boot. Step-by-step:
+[`DEPLOY.md`](DEPLOY.md).
+
+See [`PROGRESS.md`](PROGRESS.md) for build status.
+
 ## What it does
 
 The model is **human-curated sources, AI-automated analysis**: you choose which publications

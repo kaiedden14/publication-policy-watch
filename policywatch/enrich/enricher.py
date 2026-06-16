@@ -40,6 +40,8 @@ publication and produce structured analysis for a research tracker.
 FinTech West's thematic priorities are: {focus}.
 
 For the given publication, return a JSON object with exactly these keys:
+- "title": the official title of the publication, cleaned up (no source-name suffixes, no
+  truncation, no PDF cover-page line breaks). Use the document's own title as printed.
 - "primary_theme": one of:
 {opts('primary_themes')}
 - "sub_theme": one of:
@@ -56,7 +58,9 @@ For the given publication, return a JSON object with exactly these keys:
   segment unless the publication genuinely bears on it.
 - "relevance_to_ftw": why it matters specifically to FinTech firms / the South West ecosystem -
   who is affected and how. Be specific, not generic. Speak to the affected segments.
-- "relevance_rating": one of: High, Medium, Low.
+- "relevance_rating": the PRIORITY/significance of this publication for the affected firms -
+  one of: High, Medium, Low (High = major impact or act-now deadline; Low = minor/for awareness).
+  Assume the item is already in scope; judge how significant it is, not whether it is relevant.
 - "trend_signal_flag": a short note on what this signals about the direction of policy, or how
   it connects to a wider trend. One or two sentences.
 - "notes": optional follow-up actions; use "" if none.
