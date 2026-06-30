@@ -1,9 +1,11 @@
 """Quarterly synthesis.
 
-Produces a claim-led quarterly report from the PUBLISHED entries in the store, benchmarked to
-the structure of the Q1 2026 FinTech West report: an executive summary anchored on the quarter's
-defining developments, thematic sections that build a narrative argument, a forward-signals
-section, and references grouped by issuing body.
+Produces a claim-led quarterly report from the PUBLISHED entries in the store: a concise
+(under 2,500 words) regulatory story rather than a document-by-document summary - an executive
+summary anchored on the quarter's defining developments, thematic sections that build a narrative
+argument, a forward-signals section, and references grouped by issuing body. When
+`config/q1_recap.md` is present its distilled previous-quarter themes are injected so the report
+builds explicitly on the prior quarter.
 
 Dry-run returns the deterministic skeleton (so the report structure is visible without a key);
 with an API key, Claude writes the narrative. References are always assembled from the entries.
@@ -12,13 +14,19 @@ with an API key, Claude writes the narrative. References are always assembled fr
 from __future__ import annotations
 
 from collections import defaultdict
+from pathlib import Path
 from typing import List
 
-from .config import Config
+from .config import REPO_ROOT, Config
 from .enrich import build_client
 from .store import PUBLISHED, Entry, Store
 
 QUARTER_MONTHS = {1: (1, 2, 3), 2: (4, 5, 6), 3: (7, 8, 9), 4: (10, 11, 12)}
+
+
+def _read_optional(path: Path) -> str:
+    """Read a config file if it exists; empty string otherwise (continuity is optional)."""
+    return path.read_text(encoding="utf-8").strip() if path.exists() else ""
 
 
 def _quarter_entries(store: Store, year: int, quarter: int) -> List[Entry]:
@@ -104,20 +112,54 @@ def synthesise_from_entries(cfg: Config, entries: List[Entry], year: int, quarte
     if client.is_dry_run:
         return "> Draft generated in dry-run mode (no API key).\n\n" + skeleton
 
+    # Optional previous-quarter continuity: a distilled recap of the prior report's themes so the
+    # narrative builds forward rather than starting cold. Absent file -> no continuity block.
+    recap = _read_optional(REPO_ROOT / "config" / "q1_recap.md")
+    continuity = (
+        "Build on the previous quarter: where this quarter's developments advance, complete, or "
+        "reverse the threads in the previous-quarter recap provided, make that continuity "
+        "explicit. "
+        if recap
+        else ""
+    )
+
     system = (
         "You are a regulatory-intelligence analyst writing FinTech West's quarterly report - the "
-        "distributed analytical product. Follow this structure, benchmarked to the Q1 2026 "
-        "report:\n"
-        "1. Executive summary - anchor on the 2-3 developments that define the quarter and the "
-        "practical implications for the FinTech West community.\n"
-        "2. Thematic sections with claim-led headings (an argument, not a label) that weave the "
-        "items into a single narrative; distinguish explicit links (documents naming the same "
-        "thing) from synthesised links (visible only across documents).\n"
-        "3. A 'Forward signals and what to watch' section.\n"
-        "4. A references section grouped by issuing body (keep the one provided).\n\n"
-        "Be claim-led and neutral toward regulators. Use hyphens not em dashes; give each body's "
-        "full name with its abbreviation on first mention, then the abbreviation only. Ground "
+        "distributed analytical product for the South West UK FinTech community.\n\n"
+        "LENGTH: keep the entire report under 2,500 words. Be concise and high-signal; cut filler. "
+        "Prefer a few tight, well-argued sections over many thin ones - do not promise sections in "
+        "the executive summary that you cannot fully draft within the budget, and verify every "
+        "section you name is completed before you end.\n\n"
+        "APPROACH: synthesise the publications into a single regulatory story, not a document-by-"
+        "document summary. Build claim-led thematic threads that integrate the perspectives of "
+        "different authorities (e.g. the Financial Conduct Authority, the Bank of England and "
+        "HM Treasury) into cohesive narratives; distinguish explicit links (documents naming the "
+        "same thing) from synthesised links (visible only across documents). "
+        + continuity
+        + "Incorporate insight from every source provided: give the defining developments depth, "
+        "and fold smaller or related sources into grouped sentences so each is represented - never "
+        "drop a source as less significant, but do not give minor items standalone paragraphs.\n\n"
+        "SUBSTANCE: analyse what the publications mean for FinTech West firms (who is affected and "
+        "why), and close with a forward view of the next 6-12 months for UK fintechs - near-term "
+        "deadlines, live commercial opportunities (such as interim waivers or regulatory "
+        "sandboxes), and shifting capital or innovation trends.\n\n"
+        "STRUCTURE: (1) executive summary anchored on the 2-3 developments that define the "
+        "quarter; (2) claim-led thematic sections (an argument, not a label); (3) a 'Forward "
+        "signals and what to watch' section; (4) the references section grouped by issuing body "
+        "(keep the one provided).\n\n"
+        "STYLE: be claim-led and neutral toward regulators; use hyphens not em dashes; expand "
+        "every abbreviation on first use - organisations and technical or regime terms alike, e.g. "
+        "'Qualifying Cryptoasset Trading Platform (QCATP)' - then use the abbreviation only. Ground "
         "every claim in the supplied material. Output markdown."
     )
-    user = f"Draft the Q{quarter} {year} report from the following published items.\n\n{skeleton}"
+
+    recap_block = (
+        f"\n\n## Previous quarter recap - build the story forward from these threads\n\n{recap}\n"
+        if recap
+        else ""
+    )
+    user = (
+        f"Draft the Q{quarter} {year} report from the following published items."
+        f"{recap_block}\n\n{skeleton}"
+    )
     return client.complete(system, user, max_tokens=4000)

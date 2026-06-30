@@ -18,6 +18,9 @@ They mirror the FinTech West house style. The enricher is instructed to follow t
 ## Names and abbreviations
 - First mention: full name with the abbreviation in brackets, e.g.
   "Financial Conduct Authority (FCA)". Thereafter use the abbreviation only.
+- This applies to EVERY abbreviation, not just organisations: expand technical and regime
+  terms on first use too, e.g. "Qualifying Cryptoasset Trading Platform (QCATP)",
+  "Client Assets Sourcebook (CASS)", "distributed ledger technology (DLT)".
 - Apply this per document. Common abbreviations: FCA, HM Treasury (HMT), Payment Systems
   Regulator (PSR), Bank of England (BoE), Prudential Regulation Authority (PRA),
   Open Banking Limited (OBL), Consumer Duty, Senior Managers and Certification Regime (SMCR).
