@@ -3,9 +3,10 @@
 Produces a claim-led quarterly report from the PUBLISHED entries in the store: a concise
 (under 2,500 words) regulatory story rather than a document-by-document summary - an executive
 summary anchored on the quarter's defining developments, thematic sections that build a narrative
-argument, and a references section grouped by issuing body. When `config/q1_recap.md` is present
-its distilled previous-quarter themes are injected so the report builds explicitly on the prior
-quarter.
+argument, and a forward-signals section. The references list (grouped by issuing body) is appended
+deterministically in code after the model's narrative - so it costs no model tokens and can never
+be truncated. When `config/q1_recap.md` is present its distilled previous-quarter themes are
+injected so the report builds explicitly on the prior quarter.
 
 Dry-run returns the deterministic skeleton (so the report structure is visible without a key);
 with an API key, Claude writes the narrative. References are always assembled from the entries.
@@ -87,7 +88,6 @@ def _skeleton(entries: List[Entry], year: int, quarter: int) -> str:
             lines.append(f"- **{e.title}**: {e.trend_signal_flag}")
         lines.append("")
 
-    lines.append(_references(entries))
     return "\n".join(lines).strip()
 
 
@@ -108,9 +108,12 @@ def synthesise_from_entries(cfg: Config, entries: List[Entry], year: int, quarte
         )
 
     skeleton = _skeleton(entries, year, quarter)
+    # References are deterministic (title/date/URL per entry). Build them in code and append after
+    # the narrative, rather than spending model tokens generating them (where they get truncated).
+    references = _references(entries)
     client = build_client(cfg)
     if client.is_dry_run:
-        return "> Draft generated in dry-run mode (no API key).\n\n" + skeleton
+        return "> Draft generated in dry-run mode (no API key).\n\n" + skeleton + "\n\n" + references
 
     # Optional previous-quarter continuity: a distilled recap of the prior report's themes so the
     # narrative builds forward rather than starting cold. Absent file -> no continuity block.
@@ -146,8 +149,9 @@ def synthesise_from_entries(cfg: Config, entries: List[Entry], year: int, quarte
         "sandboxes), and shifting capital or innovation trends.\n\n"
         "STRUCTURE: (1) executive summary anchored on the 2-3 developments that define the "
         "quarter; (2) claim-led thematic sections (an argument, not a label); (3) a 'Forward "
-        "signals and what to watch' section; (4) the references section grouped by issuing body "
-        "(keep the one provided).\n\n"
+        "signals and what to watch' section - this is the FINAL section you write. Do NOT write a "
+        "references or sources section; a complete reference list is appended automatically after "
+        "your text.\n\n"
         "STYLE: be claim-led and neutral toward regulators; use hyphens not em dashes; expand "
         "every abbreviation on first use - organisations and technical or regime terms alike, e.g. "
         "'Qualifying Cryptoasset Trading Platform (QCATP)' - then use the abbreviation only. Ground "
@@ -165,4 +169,5 @@ def synthesise_from_entries(cfg: Config, entries: List[Entry], year: int, quarte
     )
     # Headroom above the ~2,500-word (~3,500-token) target so the report never truncates before the
     # closing section; length is governed by the prompt's hard word cap, not this ceiling.
-    return client.complete(system, user, max_tokens=6000)
+    body = client.complete(system, user, max_tokens=6000)
+    return f"{body.rstrip()}\n\n{references}"
