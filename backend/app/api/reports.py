@@ -43,6 +43,16 @@ def get_report(report_id: str, session: Session = Depends(session_dep)):
     return ReportOut.model_validate(report)
 
 
+@router.delete("/{report_id}", status_code=204, dependencies=[Depends(require_admin)])
+def delete_report(report_id: str, session: Session = Depends(session_dep)) -> Response:
+    report = session.get(Report, report_id)
+    if not report:
+        raise HTTPException(status_code=404, detail="report not found")
+    session.delete(report)
+    session.commit()
+    return Response(status_code=204)
+
+
 @router.get("/{report_id}/pdf")
 def get_report_pdf(report_id: str, session: Session = Depends(session_dep)):
     report = session.get(Report, report_id)

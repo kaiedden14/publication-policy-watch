@@ -1,9 +1,10 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Download, FileText, Loader2 } from "lucide-react";
+import { Download, FileText, Loader2, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Markdown } from "@/components/markdown";
+import type { Report } from "@/lib/types";
 import {
   Badge,
   Button,
@@ -47,6 +48,20 @@ export default function ReportsPage() {
       qc.invalidateQueries({ queryKey: ["reports"] });
     },
   });
+
+  const remove = useMutation({
+    mutationFn: (id: string) => api.deleteReport(id),
+    onSuccess: (_data, id) => {
+      if (selected === id) setSelected(null);
+      qc.invalidateQueries({ queryKey: ["reports"] });
+    },
+  });
+
+  function handleDelete(r: Report) {
+    if (window.confirm(`Delete the Q${r.quarter} ${r.year} report? This cannot be undone.`)) {
+      remove.mutate(r.id);
+    }
+  }
 
   return (
     <div className="space-y-5">
@@ -96,19 +111,30 @@ export default function ReportsPage() {
               <p className="text-sm text-muted">No reports yet. Generate one above.</p>
             ) : (
               reports.data?.map((r) => (
-                <button key={r.id} onClick={() => setSelected(r.id)}
-                  className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-sm cursor-pointer ${selected === r.id ? "border-accent bg-accent-soft" : "border-border hover:bg-bg"}`}>
-                  <span className="font-medium text-ink">Q{r.quarter} {r.year}</span>
-                  {r.status === "generating" ? (
-                    <Badge tone="info"><Loader2 className="size-3 animate-spin" /> Generating</Badge>
-                  ) : r.status === "failed" ? (
-                    <Badge tone="danger">Failed</Badge>
-                  ) : (
-                    <Badge tone="ok">Ready</Badge>
-                  )}
-                </button>
+                <div key={r.id}
+                  className={`flex w-full items-center gap-1 rounded-lg border px-3 py-2 text-sm ${selected === r.id ? "border-accent bg-accent-soft" : "border-border hover:bg-bg"}`}>
+                  <button onClick={() => setSelected(r.id)}
+                    className="flex flex-1 items-center justify-between gap-2 text-left cursor-pointer">
+                    <span className="font-medium text-ink">Q{r.quarter} {r.year}</span>
+                    {r.status === "generating" ? (
+                      <Badge tone="info"><Loader2 className="size-3 animate-spin" /> Generating</Badge>
+                    ) : r.status === "failed" ? (
+                      <Badge tone="danger">Failed</Badge>
+                    ) : (
+                      <Badge tone="ok">Ready</Badge>
+                    )}
+                  </button>
+                  <button onClick={() => handleDelete(r)} disabled={remove.isPending}
+                    title="Delete report" aria-label={`Delete Q${r.quarter} ${r.year} report`}
+                    className="shrink-0 rounded p-1 text-muted hover:bg-bg hover:text-danger disabled:opacity-50 cursor-pointer">
+                    <Trash2 className="size-3.5" />
+                  </button>
+                </div>
               ))
             )}
+            {remove.isError ? (
+              <p className="text-xs text-danger">{(remove.error as Error).message}</p>
+            ) : null}
           </CardContent>
         </Card>
 

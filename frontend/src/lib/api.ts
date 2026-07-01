@@ -87,6 +87,7 @@ export const api = {
   getReport: (id: string) => req<Report>(`/reports/${id}`),
   createReport: (year: number, quarter: number) =>
     req<Report>(`/reports`, { method: "POST", body: JSON.stringify({ year, quarter }) }),
+  deleteReport: (id: string) => req<void>(`/reports/${id}`, { method: "DELETE" }),
   reportPdfUrl: (id: string) => `${BASE}/reports/${id}/pdf`,
 };
 
