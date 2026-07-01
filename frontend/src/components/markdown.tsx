@@ -3,16 +3,32 @@
 import * as React from "react";
 
 function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return parts.map((p, i) =>
-    p.startsWith("**") && p.endsWith("**") ? (
-      <strong key={`${keyPrefix}-${i}`} className="font-semibold text-ink">
-        {p.slice(2, -2)}
-      </strong>
-    ) : (
-      <React.Fragment key={`${keyPrefix}-${i}`}>{p}</React.Fragment>
-    ),
-  );
+  // Split on **bold** and [text](url) links, keeping the delimiters.
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((p, i) => {
+    if (p.startsWith("**") && p.endsWith("**")) {
+      return (
+        <strong key={`${keyPrefix}-${i}`} className="font-semibold text-ink">
+          {p.slice(2, -2)}
+        </strong>
+      );
+    }
+    const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(p);
+    if (link) {
+      return (
+        <a
+          key={`${keyPrefix}-${i}`}
+          href={link[2]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-accent underline underline-offset-2 hover:text-accent/80"
+        >
+          {link[1]}
+        </a>
+      );
+    }
+    return <React.Fragment key={`${keyPrefix}-${i}`}>{p}</React.Fragment>;
+  });
 }
 
 export function Markdown({ content }: { content: string }) {

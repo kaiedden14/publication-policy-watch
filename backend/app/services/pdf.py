@@ -1,7 +1,7 @@
 """Branded PDF rendering of a quarterly report (markdown subset -> ReportLab flowables).
 
 Handles the subset our synthesiser emits: # / ## / ### headings, paragraphs, '- ' bullets,
-and **bold** inline. Pure Python (ReportLab) - no system dependencies.
+**bold**, and [text](url) links inline. Pure Python (ReportLab) - no system dependencies.
 """
 
 from __future__ import annotations
@@ -49,9 +49,15 @@ def _styles():
 
 
 def _inline(text: str) -> str:
-    """Markdown bold + escape angle brackets for ReportLab's mini-HTML."""
+    """Markdown bold + [text](url) links, escaping angle brackets for ReportLab's mini-HTML."""
     text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
+    # [name](url) -> underlined, brand-coloured hyperlink
+    text = re.sub(
+        r"\[([^\]]+)\]\(([^)]+)\)",
+        r'<a href="\2" color="#F47920"><u>\1</u></a>',
+        text,
+    )
     return text
 
 
