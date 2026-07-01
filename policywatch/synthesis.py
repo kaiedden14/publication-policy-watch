@@ -3,9 +3,9 @@
 Produces a claim-led quarterly report from the PUBLISHED entries in the store: a concise
 (under 2,500 words) regulatory story rather than a document-by-document summary - an executive
 summary anchored on the quarter's defining developments, thematic sections that build a narrative
-argument, and a forward-signals section. Sources are hyperlinked inline where they are discussed
-(no standalone references section). When `config/q1_recap.md` is present its distilled
-previous-quarter themes are injected so the report builds explicitly on the prior quarter.
+argument, and a references section grouped by issuing body. When `config/q1_recap.md` is present
+its distilled previous-quarter themes are injected so the report builds explicitly on the prior
+quarter.
 
 Dry-run returns the deterministic skeleton (so the report structure is visible without a key);
 with an API key, Claude writes the narrative. References are always assembled from the entries.
@@ -34,16 +34,18 @@ def _quarter_entries(store: Store, year: int, quarter: int) -> List[Entry]:
     return [e for e in store.list(status=PUBLISHED) if e.month in months]
 
 
-def _source_links(entries: List[Entry]) -> str:
-    """A title -> URL map handed to the model so it can hyperlink each source inline in the body
-    (rather than emitting a standalone references section). Not meant to be reproduced verbatim."""
-    lines = ["## Source links (hyperlink these inline in the body; do NOT reproduce as a section)", ""]
+def _references(entries: List[Entry]) -> str:
+    by_source: dict[str, List[Entry]] = defaultdict(list)
     for e in entries:
-        if not e.url:
-            continue
-        org = f" [{e.source_org}]" if e.source_org else ""
-        when = f" ({e.date_published})" if e.date_published else ""
-        lines.append(f'- "{e.title}"{org}{when}: {e.url}')
+        by_source[e.source_org or "Other"].append(e)
+    lines = ["## References", ""]
+    for source in sorted(by_source):
+        lines.append(f"**{source}**")
+        for e in by_source[source]:
+            when = f" ({e.date_published})" if e.date_published else ""
+            link = f" - {e.url}" if e.url else ""
+            lines.append(f"- {e.title}{when}{link}")
+        lines.append("")
     return "\n".join(lines).strip()
 
 
@@ -85,7 +87,7 @@ def _skeleton(entries: List[Entry], year: int, quarter: int) -> str:
             lines.append(f"- **{e.title}**: {e.trend_signal_flag}")
         lines.append("")
 
-    lines.append(_source_links(entries))
+    lines.append(_references(entries))
     return "\n".join(lines).strip()
 
 
@@ -144,11 +146,8 @@ def synthesise_from_entries(cfg: Config, entries: List[Entry], year: int, quarte
         "sandboxes), and shifting capital or innovation trends.\n\n"
         "STRUCTURE: (1) executive summary anchored on the 2-3 developments that define the "
         "quarter; (2) claim-led thematic sections (an argument, not a label); (3) a 'Forward "
-        "signals and what to watch' section. Do NOT add a references or sources section.\n\n"
-        "LINKS: instead of a references section, hyperlink each source inline the first time you "
-        "discuss it in the body, using markdown [name](url) with the URL from the 'Source links' "
-        "list, e.g. [Regulatory Priorities: Payments](https://www.fca.org.uk/...). Every source in "
-        "that list must be mentioned and linked at least once, at the point where it is analysed.\n\n"
+        "signals and what to watch' section; (4) the references section grouped by issuing body "
+        "(keep the one provided).\n\n"
         "STYLE: be claim-led and neutral toward regulators; use hyphens not em dashes; expand "
         "every abbreviation on first use - organisations and technical or regime terms alike, e.g. "
         "'Qualifying Cryptoasset Trading Platform (QCATP)' - then use the abbreviation only. Ground "
