@@ -15,6 +15,7 @@ with an API key, Claude writes the narrative. References are always assembled fr
 from __future__ import annotations
 
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import List
 
@@ -35,6 +36,14 @@ def _quarter_entries(store: Store, year: int, quarter: int) -> List[Entry]:
     return [e for e in store.list(status=PUBLISHED) if e.month in months]
 
 
+def _public_url(raw: str | None) -> str:
+    """Only cite real public links. Uploaded documents carry an internal 'upload://' pseudo-URL
+    (see the ingest facade) which is not resolvable by a reader, so it must never be published."""
+    if raw and (raw.startswith("http://") or raw.startswith("https://")):
+        return raw
+    return ""
+
+
 def _references(entries: List[Entry]) -> str:
     by_source: dict[str, List[Entry]] = defaultdict(list)
     for e in entries:
@@ -44,7 +53,8 @@ def _references(entries: List[Entry]) -> str:
         lines.append(f"**{source}**")
         for e in by_source[source]:
             when = f" ({e.date_published})" if e.date_published else ""
-            link = f" - {e.url}" if e.url else ""
+            url = _public_url(e.url)
+            link = f" - {url}" if url else ""
             lines.append(f"- {e.title}{when}{link}")
         lines.append("")
     return "\n".join(lines).strip()
@@ -126,9 +136,31 @@ def synthesise_from_entries(cfg: Config, entries: List[Entry], year: int, quarte
         else ""
     )
 
+    today = datetime.now(timezone.utc).date().isoformat()
+
     system = (
         "You are a regulatory-intelligence analyst writing FinTech West's quarterly report - the "
         "distributed analytical product for the South West UK FinTech community.\n\n"
+        f"TODAY'S DATE IS {today}. Treat this as the moment of publication. Only a date falling "
+        "after it may be presented as upcoming, immediate or urgent; a date that has already "
+        "passed must be described as already in force, or as a reminder of an obligation that has "
+        "bitten - never as a pending deadline. Check every date you frame as a deadline against "
+        f"{today} before you write it.\n\n"
+        "LEGAL STATUS: state precisely how far each measure has actually travelled, and never "
+        "overstate it. Distinguish a consultation or proposal, from confirmed government policy or "
+        "intention, from a Bill introduced to Parliament (name the Bill and the stage it has "
+        "reached), from enacted legislation, from rules actually in force. A measure is only 'in "
+        "statute', 'law' or 'delivered' once it has been enacted - an announced intention or a Bill "
+        "in progress is not. Naming the instrument and its stage is stronger and more useful than a "
+        "vague claim of finality.\n\n"
+        "FIGURES: when you cite a breakdown, a total or a population, only name the categories that "
+        "the figure actually covers; do not introduce groups the numbers do not account for, and do "
+        "not let an example imply a number it is not part of.\n\n"
+        "CONSISTENCY: the executive summary, the thematic body and the forward-looking section must "
+        "agree with one another. Before finishing, re-read what you have written and check that no "
+        "section contradicts another - in particular, anything you describe as still progressing "
+        "through Parliament or still expected in a later period must not be described anywhere else "
+        "as already done.\n\n"
         "LENGTH: the finished report must be under 2,500 words - a strict cap, not a target. Be "
         "economical and high-signal; cut filler. If you are running long, tighten earlier sections "
         "rather than dropping later ones - the forward-looking closing section must always be "
@@ -142,7 +174,10 @@ def synthesise_from_entries(cfg: Config, entries: List[Entry], year: int, quarte
         + continuity
         + "Incorporate insight from every source provided: give the defining developments depth, "
         "and fold smaller or related sources into grouped sentences so each is represented - never "
-        "drop a source as less significant, but do not give minor items standalone paragraphs.\n\n"
+        "drop a source as less significant, but do not give minor items standalone paragraphs. "
+        "Where a press release or news story merely announces a publication already covered this "
+        "quarter, fold it into that publication's thread rather than treating it as a separate "
+        "development.\n\n"
         "SUBSTANCE: analyse what the publications mean for FinTech West firms (who is affected and "
         "why), and close with a forward view of the next 6-12 months for UK fintechs - near-term "
         "deadlines, live commercial opportunities (such as interim waivers or regulatory "

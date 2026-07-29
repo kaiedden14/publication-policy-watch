@@ -28,6 +28,11 @@ They mirror the FinTech West house style. The enricher is instructed to follow t
 ## Substance
 - Ground every claim strictly in the source publication. Do not invent figures, dates, or
   commitments that are not in the source text. If something is uncertain, say so plainly.
+- Be precise about legal status and never overstate it. Distinguish a consultation or proposal,
+  from confirmed government policy or intention, from a Bill introduced to Parliament (name the
+  Bill and its stage), from enacted legislation, from rules in force. A measure is only "in
+  statute" or "delivered" once enacted - an announced intention or a Bill in progress is not.
+- When citing a breakdown or total, only name the categories the figure actually covers.
 - The "Key Summary" must explain *what it means*, not merely restate the title.
 - The "Relevance to FinTech West" must be specific to FinTech firms / the South West ecosystem -
   who is affected and why - not a generic statement.
